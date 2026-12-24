@@ -298,30 +298,59 @@ p{margin:0}
       </div>
       <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="05.png" alt="Free demo class funnel page" width="1168" height="862"></div>
     </article>
-    <article class="cs" id="case-enrol">
-      <div>
-        <span class="tag">Online enrolment · Checkout flow</span>
-        <h3>Show the price before asking for the details</h3>
-        <p class="line">Redesigned the Enroll Now flow so students can see full pricing early.</p>
-        <div class="rows">
-          <p><b>Problem</b> Students had to give their complete details before they could see the final price, including the price after discount or with study material.</p>
-          <p><b>What I did</b> Redesigned the flow to ask only for email and centre first, then show full pricing, then collect student details and take payment.</p>
-        </div>
-      </div>
+    <article class="enr" id="case-enrol">
       <style>
-      .flow{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-self:start}
-      .flow small{display:block;font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-      .flow ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-      .flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;line-height:1.35}
-      .flow li.k{border-color:var(--sig);color:var(--sig);font-weight:700}
+      .enr{margin:56px 0 0;background:var(--ink);color:#fff;border-radius:22px;padding:34px}
+      .enr .tag{color:var(--sig);font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+      .enr .note{margin-top:20px;font-size:12px;color:#8f9cbd}
+      .enr h3{font:400 clamp(30px,4.6vw,52px)/1.02 var(--cond);text-transform:uppercase;margin:10px 0 12px;color:#fff}
+      .enr>p{max-width:40em;color:#c8d2e4;margin:0}
+      .enr .lane{margin-top:28px}
+      .enr .lane>b{display:inline-block;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;border-radius:99px;padding:6px 14px;background:#33415f;color:#c8d2e4;margin-bottom:26px}
+      .enr .lane.new>b{background:var(--sig);color:#fff}
+      .enr ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+      .enr li{position:relative;display:flex;flex-direction:column;animation:enrin .6s var(--d) both}
+      .enr li:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:44%;color:#7f8db0;font-size:18px}
+      .enr li>span{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8f9cbd;margin-top:10px;text-align:center}
+      .enr .ph{flex:1;background:#fff;color:var(--ink);border-radius:18px;padding:10px 12px 14px;min-height:232px;display:flex;flex-direction:column;gap:6px}
+      .enr .lane:not(.new) .ph{background:#d5dae6}
+      .enr .ph .notch{width:44px;height:5px;border-radius:9px;background:#b9c1d3;align-self:center}
+      .enr .ph p{margin:4px 0;font-weight:700;font-size:14px}
+      .enr .ph i{font-style:normal;font-size:12px;border-radius:7px;padding:5px 9px;display:block}
+      .enr .f{border:1px solid #aab3c8;color:#56637a}
+      .enr .slog .f{padding:3px 9px}
+      .enr .amt{font:400 30px var(--cond);color:var(--ink)}
+      .enr .opt{background:#eef1f6}.enr .opt.on{background:var(--teal);color:#fff}
+      .enr .btnx{margin-top:auto;background:var(--sig);color:#fff;text-align:center;font-weight:700}
+      .enr .lane:not(.new) .btnx{background:#56637a}
+      .enr .card{height:70px;background:linear-gradient(135deg,#33415f,#1b2a44)}
+      .enr .see .ph{outline:4px solid var(--sig)}
+      .enr li em{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 11px var(--mono);font-style:normal;background:#fff;color:var(--sig);border:2px solid var(--sig);border-radius:99px;padding:3px 10px;z-index:1}
+      @keyframes enrin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+      @media(prefers-reduced-motion:reduce){.enr li{animation:none}}
+      @media(max-width:720px){.enr{padding:22px 16px}.enr ol{grid-template-columns:repeat(2,1fr);row-gap:30px}.enr li:nth-child(2n)::after{display:none}}
+      .tkt{display:grid;grid-template-columns:1fr auto;margin:22px 0 0;border-radius:18px;overflow:hidden;background:var(--card);border:2px dashed var(--sig)}
+      .tkt>div{padding:24px 28px}
+      .tkt small{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sig)}
+      .tkt h4{margin:8px 0 6px;font:400 30px/1.1 var(--cond);text-transform:uppercase}
+      .tkt p{margin:0;color:var(--muted)}
+      .tkt .stub{background:var(--sig);color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:220px}
+      .tkt .stub s{opacity:.75;font:400 24px var(--cond)}
+      .tkt .stub strong{font:400 54px/1.05 var(--cond);text-transform:uppercase}
+      @media(max-width:720px){.tkt{grid-template-columns:1fr}}
       </style>
-      <div class="flow">
-        <div><small>Before</small><ol><li>Full student details</li><li class="k">Pricing: full or instalments</li><li>Payment</li></ol></div>
-        <div><small>After</small><ol><li>Email and centre</li><li class="k">Full pricing</li><li>Student details</li><li>Payment gateway</li></ol></div>
-      </div>
+      <span class="tag">Online enrolment · Checkout flow</span>
+      <h3>Price first.<br>Paperwork later.</h3>
+      <p>Students used to fill in all their details before seeing what a course would cost them. I redesigned Enroll Now so that email and centre are enough.</p>
+      <div class="lane"><b>Before</b><ol><li class="slog" style="--d:0.18s"><div class="ph"><i class="notch"></i><p>Student details</p><i class="f">Name</i><i class="f">Mobile</i><i class="f">Email</i><i class="f">Centre</i><i class="f">Address</i><i class="f">More details</i></div><span>Step 1</span></li><li class="see" style="--d:0.36s"><em>Price appears here</em><div class="ph"><i class="notch"></i><p>Price</p><strong class="amt">₹ ▮▮,▮▮▮</strong><i class="opt on">Full payment</i><i class="opt">Instalments</i><i class="opt">With material</i></div><span>Step 2</span></li><li class="" style="--d:0.54s"><div class="ph"><i class="notch"></i><p>Payment</p><i class="card"></i><i class="btnx">Pay</i></div><span>Step 3</span></li></ol></div>
+      <div class="lane new"><b>After</b><ol><li class="" style="--d:0.18s"><div class="ph"><i class="notch"></i><p>Quick start</p><i class="f">Email</i><i class="f">Centre</i><i class="btnx">See price</i></div><span>Step 1</span></li><li class="see" style="--d:0.36s"><em>Price appears here</em><div class="ph"><i class="notch"></i><p>Price</p><strong class="amt">₹ ▮▮,▮▮▮</strong><i class="opt on">Full payment</i><i class="opt">Instalments</i><i class="opt">With material</i></div><span>Step 2</span></li><li class="" style="--d:0.54s"><div class="ph"><i class="notch"></i><p>Student details</p><i class="f">Name</i><i class="f">Mobile</i><i class="f">Address</i><i class="f">More details</i></div><span>Step 3</span></li><li class="" style="--d:0.72s"><div class="ph"><i class="notch"></i><p>Payment</p><i class="card"></i><i class="btnx">Pay</i></div><span>Step 4</span></li></ol></div>
+      <p class="note">Simplified screens to show the order of steps.</p>
     </article>
 
-    <p class="chanline"><span><small>Also</small><b class="mono">Instant</b>coupon code generation, down from 1–2 hours, with a new tool designed with developers</span></p>
+    <div class="tkt">
+      <div><small>Also · Coupon tool</small><h4>Discount codes without the wait</h4><p>A new coupon code generation tool, designed with developers.</p></div>
+      <div class="stub"><s>1–2 hours</s><strong>Instant</strong><span>code generation</span></div>
+    </div>
   </div>
 
   <div class="chap" id="ch-ret">
